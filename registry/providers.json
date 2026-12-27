@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "about": "Endpoints the router may call. Kept current by scripts/discover.py (daily workflow); safe to edit by hand. status: active | busy | disabled | candidate. auth: \"none\", {\"env\": \"VAR\"} or {\"bearer\": \"literal\"}. Set \"pin_models\": true to stop discovery from rewriting an entry's models.",
+  "providers": [
+    {
+      "name": "ovh",
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "dialect": "openai-decisions",
+      "models": [
+        "clef-flash"
+      ],
+      "smartness": 80,
+      "auth": "none",
+      "status": "busy",
+      "source": "seed",
+      "note": "Anonymous Clef-flash; shared pool, about 2 requests a minute."
+    },
+    {
+      "name": "kilo",
+      "base_url": "https://api.kilo.ai/api/gateway/v1",
+      "dialect": "chat",
+      "models": [
+        "kilo-auto/small",
+        "minimax/minimax-m3:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "poolside/laguna-s-2.1:free",
+        "nvidia/nemotron-3-super-120b-a12b:free",
+        "prime-intellect/intellect-4:free",
+        "liquid/lfm-3-1.7b:free",
+        "~recursive/flint-latest:free"
+      ],
+      "smartness": 40,
+      "auth": "none",
+      "status": "active",
+      "source": "seed"
+    },
+    {
+      "name": "zen",
+      "base_url": "https://opencode.ai/zen/v1",
+      "dialect": "chat",
+      "models": [
+        "big-pickle",
+        "mimo-v2.5-free",
+        "nemotron-3.5-lightning-free"
+      ],
+      "smartness": 35,
+      "auth": {
+        "bearer": "public"
+      },
+      "headers": {
+        "User-Agent": "opencode/1.2.31"
+      },
+      "status": "busy",
+      "source": "seed"
+    },
+    {
+      "name": "ovh-chat",
+      "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "dialect": "chat",
+      "models": [
+        "qwen3.6-35b-a3b",
+        "gpt-oss-120b",
+        "Qwen3.8-27B",
+        "gpt-oss-20b"
+      ],
+      "smartness": 30,
+      "auth": "none",
+      "status": "busy",
+      "source": "seed"
+    },
+    {
+      "name": "llm7",
+      "base_url": "https://api.llm7.io/v1",
+      "dialect": "chat",
+      "models": [
+        "minimax-m2.7",
+        "gpt-oss",
+        "mistral-Nemo-Instruct-2407"
+      ],
+      "smartness": 25,
+      "auth": "none",
+      "status": "busy",
+      "source": "seed"
+    },
+    {
+      "name": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "dialect": "chat",
+      "models": [
+        "llama-3.3-70b-versatile"
+      ],
+      "smartness": 45,
+      "auth": {
+        "env": "GROQ_API_KEY"
+      },
+      "status": "active",
+      "source": "seed",
+      "note": "Free API key; enabled only when GROQ_API_KEY is set."
+    },
+    {
+      "name": "deepseek",
+      "base_url": "https://api.deepseek.com/v1",
+      "dialect": "chat",
+      "models": [
+        "deepseek-chat"
+      ],
+      "smartness": 50,
+      "auth": {
+        "env": "DEEPSEEK_API_KEY"
+      },
+      "status": "active",
+      "source": "seed",
+      "note": "Enabled only when DEEPSEEK_API_KEY is set."
+    },
+    {
+      "name": "zen-decisions",
+      "base_url": "https://opencode.ai/zen/v1",
+      "dialect": "jev-systemone",
+      "models": [
+        "jev-1.13-free"
+      ],
+      "smartness": 95,
+      "auth": {
+        "bearer": "public"
+      },
+      "headers": {
+        "User-Agent": "opencode/1.2.31"
+      },
+      "status": "active",
+      "source": "discovered",
+      "note": "Real Jev 1.13, anonymous (found by discovery). Ranked above Workers AI so free Jev is used before the account’s Neurons."
+    }
+  ]
+}

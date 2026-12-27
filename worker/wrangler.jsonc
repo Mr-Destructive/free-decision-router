@@ -1,0 +1,26 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "free-decision-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  // Invocation logs would record request headers, which can carry caller keys.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+
+  // Real Clef via Workers AI, billed to this account's free daily Neurons.
+  "ai": { "binding": "AI" },
+
+  // Callers need no key, so cap each IP to protect the account's AI quota.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ],
+
+  "vars": {
+    "CLEF_DEFAULT_MODEL": "clef-flash",
+    // Live registry: the discovery workflow's commits reach the Worker within
+    // 10 minutes, no redeploy. If the fetch fails, the bundled copy is used.
+    "REGISTRY_URL": "https://raw.githubusercontent.com/Mr-Destructive/free-decision-router/main/registry/providers.json"
+  }
+
+  // Optional keyed backends: `wrangler secret put TYPESAFE_API_KEY`
+  // (also OPENROUTER_API_KEY, AIMLAPI_KEY).
+}
