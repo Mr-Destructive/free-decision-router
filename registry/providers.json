@@ -21,13 +21,10 @@
       "dialect": "chat",
       "models": [
         "kilo-auto/small",
-        "minimax/minimax-m3:free",
-        "google/gemma-4-26b-a4b-it:free",
-        "poolside/laguna-s-2.1:free",
-        "nvidia/nemotron-3-super-120b-a12b:free",
         "prime-intellect/intellect-4:free",
         "liquid/lfm-3-1.7b:free",
-        "~recursive/flint-latest:free"
+        "~recursive/flint-latest:free",
+        "recursive/flint-v1.1:free"
       ],
       "smartness": 40,
       "auth": "none",
