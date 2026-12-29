@@ -21,10 +21,10 @@
       "dialect": "chat",
       "models": [
         "kilo-auto/small",
-        "prime-intellect/intellect-4:free",
         "liquid/lfm-3-1.7b:free",
         "~recursive/flint-latest:free",
-        "recursive/flint-v1.1:free"
+        "recursive/flint-v1.1:free",
+        "prime-intellect/intellect-4:free"
       ],
       "smartness": 40,
       "auth": "none",
@@ -57,12 +57,16 @@
       "models": [
         "qwen3.6-35b-a3b",
         "gpt-oss-120b",
+        "gpt-oss-20b",
         "Qwen3.8-27B",
-        "gpt-oss-20b"
+        "Qwen3.5-397B-A17B",
+        "Qwen3.6-27B",
+        "Qwen3.5-9B",
+        "DeepSeek-V4.1-Flash-1017"
       ],
       "smartness": 30,
       "auth": "none",
-      "status": "busy",
+      "status": "active",
       "source": "seed"
     },
     {

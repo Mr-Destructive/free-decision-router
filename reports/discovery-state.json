@@ -1,6 +1,10 @@
 {
   "fail_streak": {
-    "ovh": 2
+    "ovh": 3
   },
-  "model_fail_streak": {}
+  "model_fail_streak": {
+    "ovh-chat": {
+      "Qwen3.8-27B": 1
+    }
+  }
 }
