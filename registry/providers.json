@@ -11,7 +11,7 @@
       ],
       "smartness": 80,
       "auth": "none",
-      "status": "busy",
+      "status": "disabled",
       "source": "seed",
       "note": "Anonymous Clef-flash; shared pool, about 2 requests a minute."
     },
@@ -57,8 +57,8 @@
       "dialect": "chat",
       "models": [
         "qwen3.6-35b-a3b",
-        "gpt-oss-120b",
         "gpt-oss-20b",
+        "gpt-oss-120b",
         "Qwen3.8-27B",
         "Qwen3.5-397B-A17B",
         "Qwen3.6-27B",
@@ -67,7 +67,7 @@
       ],
       "smartness": 30,
       "auth": "none",
-      "status": "busy",
+      "status": "active",
       "source": "seed"
     },
     {
